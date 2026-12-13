@@ -1,0 +1,123 @@
+[
+  {
+    "id": "tax-wht-basic",
+    "domain": "Tax",
+    "question": "What are the Dutch withholding tax rules for dividends?",
+    "expected_doc_ids": ["doc-wht-2021"],
+    "must_include": ["withholding tax", "dividend"],
+    "must_not_include": ["customs duty"],
+    "expected_citation_count": 1,
+    "min_citation_count": 1,
+    "allowed_citation_drop": 0,
+    "notes": "Tiny mocked case for offline RAG evaluation tests."
+  },
+  {
+    "id": "trade-origin-basic",
+    "domain": "Trade",
+    "question": "What evidence supports preferential origin?",
+    "expected_doc_ids": ["doc-origin-fta"],
+    "must_include": ["preferential origin"],
+    "must_not_include": ["pillar two"],
+    "expected_citation_count": 1,
+    "min_citation_count": 1,
+    "allowed_citation_drop": 0,
+    "notes": "Tiny mocked case for old search_agent-style output."
+  },
+  {
+    "id": "brain-general-rag",
+    "domain": "General",
+    "question": "Summarise the client onboarding policy with sources.",
+    "expected_doc_ids": ["doc-client-policy"],
+    "must_include": ["client onboarding"],
+    "must_not_include": ["unrelated customs"],
+    "expected_citation_count": 1,
+    "min_citation_count": 1,
+    "allowed_citation_drop": 0,
+    "notes": "General Brain-style RAG context quality case."
+  },
+  {
+    "id": "knowledge-hub-uploaded-doc",
+    "domain": "Tax",
+    "question": "What does the uploaded memo say about participation exemption?",
+    "expected_doc_ids": ["kh-doc-1"],
+    "must_include": ["participation exemption"],
+    "must_not_include": ["hallucinated treaty"],
+    "expected_citation_count": 1,
+    "min_citation_count": 1,
+    "allowed_citation_drop": 0,
+    "notes": "Knowledge Hub document retrieval case."
+  },
+  {
+    "id": "tax-memo-enrichment",
+    "domain": "Tax",
+    "question": "Enrich a tax memo about Dutch Article 10a and withholding tax.",
+    "expected_doc_ids": ["doc-article-10a", "doc-wht-2021"],
+    "must_include": ["article 10a", "withholding tax"],
+    "must_not_include": ["VAT carousel"],
+    "expected_citation_count": 2,
+    "min_citation_count": 2,
+    "allowed_citation_drop": 0,
+    "notes": "Tax Memo enrichment should preserve distinct legal issues."
+  },
+  {
+    "id": "no-results",
+    "domain": "ESG",
+    "question": "Question with no mocked retrieval hits.",
+    "expected_doc_ids": [],
+    "must_include": [],
+    "must_not_include": ["invented source"],
+    "expected_citation_count": 0,
+    "expect_no_results": true,
+    "max_citation_count": 0,
+    "max_raw_hit_count": 0,
+    "notes": "No-result behavior must be stable and empty."
+  },
+  {
+    "id": "brain-short-exact-tax-query",
+    "domain": "Tax",
+    "question": "Article 10a VPB",
+    "expected_doc_ids": ["doc-article-10a"],
+    "must_include": ["article 10a"],
+    "must_not_include": ["customs duty"],
+    "expected_citation_count": 1,
+    "min_citation_count": 1,
+    "allowed_citation_drop": 0,
+    "notes": "Short exact legal query should keep focused context."
+  },
+  {
+    "id": "brain-duplicate-chunks",
+    "domain": "General",
+    "question": "Summarise duplicate onboarding policy chunks.",
+    "expected_doc_ids": ["doc-duplicate-policy"],
+    "must_include": ["onboarding policy"],
+    "must_not_include": ["unrelated tax"],
+    "expected_citation_count": 1,
+    "min_citation_count": 1,
+    "allowed_citation_drop": 0,
+    "notes": "Packed context should reduce duplicate or near-duplicate chunks."
+  },
+  {
+    "id": "brain-excessive-context",
+    "domain": "Tax",
+    "question": "Explain a long tax memo with citations.",
+    "expected_doc_ids": ["doc-long-tax-memo"],
+    "must_include": ["tax memo"],
+    "must_not_include": ["invented authority"],
+    "expected_citation_count": 1,
+    "min_citation_count": 1,
+    "allowed_citation_drop": 0,
+    "notes": "Packed context should be smaller than raw excessive context."
+  },
+  {
+    "id": "brain-citation-preservation",
+    "domain": "Trade",
+    "question": "Which trade source supports preferential origin?",
+    "expected_doc_ids": ["doc-origin-citation"],
+    "must_include": ["preferential origin"],
+    "must_not_include": ["withholding tax"],
+    "expected_citation_count": 1,
+    "min_citation_count": 1,
+    "allowed_citation_drop": 0,
+    "notes": "Citation-preservation comparison case."
+  }
+]

@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------------------- */
+/*  GLOBAL FONT                                                   */
+/* -------------------------------------------------------------- */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.18;
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility from your original file */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* -------------------------------------------------------------- */
+/*  BLUE BRAND THEME — LIGHT + DARK                              */
+/* -------------------------------------------------------------- */
+@layer base {
+  :root {
+    /* BRAND BLUE COLOR SET */
+    --primary: 199 64% 45%;                 /* #2A8FBD */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 199 90% 96%;
+    --secondary-foreground: 199 90% 25%;
+
+    --accent: 199 64% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 199 20% 95%;
+    --muted-foreground: 199 10% 40%;
+
+    --background: 0 0% 100%;
+    --foreground: 220 8% 10%;
+
+    --border: 199 20% 85%;
+    --input: 199 20% 85%;
+    --ring: 199 64% 45%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+
+    /* Charts (you had these previously) */
+    --chart-1: 199 64% 45%;
+    --chart-2: 199 90% 36%;
+    --chart-3: 199 70% 50%;
+    --chart-4: 199 50% 60%;
+    --chart-5: 199 30% 70%;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 8% 20%;
+    --sidebar-primary: 199 64% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 199 90% 96%;
+    --sidebar-accent-foreground: 199 90% 25%;
+    --sidebar-border: 199 20% 85%;
+    --sidebar-ring: 199 64% 45%;
+
+    --radius: 0.5rem;
+  }
+
+  /* ---------------------- DARK MODE --------------------------- */
+  .dark {
+    --background: 220 10% 10%;
+    --foreground: 0 0% 100%;
+
+    --card: 220 10% 12%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 220 10% 12%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 199 64% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 199 30% 18%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 199 12% 16%;
+    --muted-foreground: 199 10% 70%;
+
+    --accent: 199 64% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 199 15% 22%;
+    --input: 199 15% 22%;
+    --ring: 199 64% 45%;
+
+    --chart-1: 199 64% 45%;
+    --chart-2: 199 90% 36%;
+    --chart-3: 199 70% 50%;
+    --chart-4: 199 50% 60%;
+    --chart-5: 199 30% 70%;
+
+    --sidebar-background: 220 10% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 199 64% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 16%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 10% 16%;
+    --sidebar-ring: 199 64% 45%;
+  }
+}
+
+/* -------------------------------------------------------------- */
+/* BLUE OVERRIDES — FIX ALL SHADCN GREEN DEFAULTS                */
+/*  These override Buttons, Tabs, Badges, Inputs, etc.           */
+/* -------------------------------------------------------------- */
+
+/* TABS ACTIVE */
+[data-state="active"].tabs-trigger,
+.tabs-trigger[data-state="active"] {
+  background-color: #2A8FBD !important;
+  color: white !important;
+  border-color: #2A8FBD !important;
+}
+
+/* BADGES (secondary) */
+.badge-secondary,
+span[class*="badge-secondary"],
+div[class*="badge-secondary"] {
+  background-color: #E6F6FF !important;
+  color: #2A8FBD !important;
+  border-color: #2A8FBD !important;
+}
+
+/* OUTLINE BUTTONS → BLUE */
+button.variant-outline,
+button[variant="outline"],
+.btn-outline,
+button[class*="outline"] {
+  color: #2A8FBD !important;
+  border-color: #2A8FBD !important;
+}
+
+button[variant="outline"]:hover,
+button.variant-outline:hover {
+  background-color: #E6F6FF !important;
+}
+
+/* PRIMARY BUTTONS */
+button.bg-primary,
+button[class*="bg-primary"] {
+  background-color: #2A8FBD !important;
+  color: white !important;
+}
+
+button.bg-primary:hover,
+button[class*="bg-primary"]:hover {
+  background-color: #1b6f99 !important;
+}
+
+/* PREVIEW BUTTON ICON COLOR */
+button[variant="outline"] svg {
+  color: #2A8FBD !important;
+}
+
+/* INPUT FOCUS RING */
+input:focus {
+  --tw-ring-color: #2A8FBD !important;
+  border-color: #2A8FBD !important;
+}
+
+/* EXECUTE IN Company BRAIN BUTTON ICON FIX */
+button svg.text-primary,
+button svg[class*="text-primary"] {
+  color: white !important;
+}
+
+/* -------------------------------------------------------------- */
+/* BASE BORDER + BG                                               */
+/* -------------------------------------------------------------- */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
